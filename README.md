@@ -16,6 +16,7 @@ Agent skills for working with [Axiom](https://axiom.co). Skills are folders of i
 | [axiom-metrics-chart](skills/axiom-metrics-chart/) | Render saved metrics v2/v3 JSON as line charts; zero-dependency ASCII by default, optional gnuplot PNG/SVG/sixel |
 | [axiom-ingest](skills/axiom-ingest/) | Send non-OpenTelemetry logs and events to Axiom |
 | [axiom-create-org](skills/axiom-create-org/) | Create a temporary Axiom organization through the CLI and hand off its claim link |
+| [axiom-review-instrumentation](skills/axiom-review-instrumentation/) | Decide whether a changeset warrants an instrumentation review |
 | [otel-semantic-conventions](skills/otel-semantic-conventions/) | Select OpenTelemetry attributes and convention versions for Axiom |
 | [otel-instrumentation](skills/otel-instrumentation/) | Implement OpenTelemetry traces, metrics and logs for Axiom |
 | [instrumentation-score](skills/instrumentation-score/) | Assess instrumentation quality against spec rules using Axiom queries |
