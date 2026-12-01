@@ -9,7 +9,7 @@ Agent skills for working with [Axiom](https://axiom.co). Skills are folders of i
 | [axiom-sre](skills/axiom-sre/)                       | Hypothesis-driven SRE investigation with Axiom |
 | [axiom-spl-to-apl](skills/axiom-spl-to-apl/)               | Translate Splunk SPL queries to Axiom APL      |
 | [axiom-build-dashboard](skills/axiom-build-dashboard/) | Design, create, and edit dashboards through Axiom MCP, including APL/MPL charts and migrations |
-| [axiom-alerting](skills/axiom-alerting/) | Design, manage, and troubleshoot monitors and notification routing through Axiom MCP |
+| [axiom-alerting](skills/axiom-alerting/) | Manage Axiom monitors and notifiers with the Axiom MCP server |
 | [axiom-control-costs](skills/axiom-control-costs/) | Analyze usage and potential waste, and manage cost controls through Axiom MCP |
 | [axiom-metrics-chart](skills/axiom-metrics-chart/) | Render saved metrics v2/v3 JSON as line charts; zero-dependency ASCII by default, optional gnuplot PNG/SVG/sixel |
 | [axiom-ingest](skills/axiom-ingest/) | Send non-OpenTelemetry logs and events to Axiom |
