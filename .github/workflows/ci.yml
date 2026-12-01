@@ -21,7 +21,6 @@ jobs:
         run: |
           bash skills/axiom-control-costs/scripts/test-ast-parser
           python3 skills/axiom-control-costs/scripts/test-analysis
-          bash skills/axiom-control-costs/scripts/test-build-monitors
       - name: Test SRE
         run: |
           for test in skills/axiom-sre/scripts/test-*; do

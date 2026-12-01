@@ -1,99 +1,202 @@
 ---
 name: axiom-control-costs
-description: Analyze Axiom usage and query history to find potential waste, and build cost dashboards and monitors using Axiom MCP. Use for reducing Axiom costs, reviewing rarely queried data, tracking ingest usage, or setting up cost controls.
+description: Analyzes Axiom query patterns to find unused data, then builds dashboards and monitors for cost optimization. Use when asked to reduce Axiom costs, find unused columns or field values, identify data waste, or track ingest spend.
 ---
 
-# Axiom cost control
+# Axiom Cost Control
 
-Use Axiom MCP to collect evidence and manage resources. Keep cost methodology in this skill and deterministic analysis in local helpers.
+Dashboards, monitors, and waste identification for Axiom usage optimization.
 
-## Prerequisite: connect Axiom MCP
+## Before You Start
 
-Discover the tools needed for the requested work. Names below are logical names; clients may add server prefixes. Read the connected schemas for current arguments and capabilities.
+1. Select the requested phases from the table below.
+   Use the connected Axiom MCP tools for all Axiom access.
+   Use [Axiom dashboards](../axiom-build-dashboard/SKILL.md) for dashboards.
+   Use [Axiom alerting](../axiom-alerting/SKILL.md) for monitors and notifiers.
 
-- **No Axiom MCP tools:** ask the user to connect and authenticate [Axiom MCP](https://axiom.co/docs/console/intelligence/mcp-server), then stop until the tools are available. Do not install or configure a connection unless requested.
-- **Tools listed:** use the first relevant read, such as `listDatasets` or `checkMonitors`, to verify access.
-- **Authentication fails:** ask the user to sign in or reconnect, then stop until authentication works.
-- **A capability is missing or access is denied:** identify that specific tool or permission and stop the blocked operation. A working connection with limited permissions is not a missing connection.
+   Local helpers analyze exported results without credentials or network access.
+   Keep MCP calls and exported evidence in the selected organization.
 
-Suggested message: "This skill requires Axiom MCP. Please connect and sign in to Axiom using the setup guide, then I can continue with your cost analysis."
+2. Find the audit dataset. Try `axiom-audit` first:
+   ```apl
+   ['axiom-audit']
+   | where _time > ago(1h)
+   | summarize count() by action
+   | where action in ('usageCalculated', 'runAPLQueryCost')
+   ```
+   - If not found → ask user. Common names: `axiom-audit-logs-view`, `audit-logs`
+   - If no `usageCalculated` events appear, verify the organization and time coverage.
+   - If usage data remains unavailable, report the gap before calculating usage.
 
-Use MCP for **all Axiom operations**, including discovery, queries, dashboards, monitors, notifiers, and cleanup. Do not fall back to shell HTTP calls, SRE wrappers, CLI access, or separate API-token configuration.
+3. If Phase 4 is requested, verify `axiom-history` access:
+   ```apl
+   ['axiom-history'] | where _time > ago(1h) | take 1
+   ```
+   If unavailable, report that query-use analysis is blocked.
 
-Keep all calls and exported results in the selected organization. Use `listOrganizations` if the target is unclear. An analysis or proposal request makes no resource changes; creating or updating cost controls is limited to the user's requested scope.
+4. Resolve the organization and audit dataset from the request and available context.
+   For contract comparisons, establish a positive amount, its unit, and its period.
+   Ask only when a missing or ambiguous value blocks a requested phase.
 
-## 1. Select the work and discover data
+5. For local analysis, follow [Analysis workflow](reference/analysis-workflow.md) for query preparation, complete exports, and input formats.
 
-| Request | Workflow |
-|---|---|
-| Reduce costs / find waste | Discover → baseline → query coverage → report |
-| Set up cost control | Discover → baseline → dashboard → monitors |
-| Build a dashboard | Discover → dashboard |
-| Create or tune cost alerts | Discover → monitors |
-| Review existing setup | Read matching resources and compare; no writes |
+Run usage queries through `queryDataset` with explicit start and end times.
 
-Use `listDatasets` and `getDatasetFields` to discover real names, kinds, and fields. These queries use **APL on event datasets**, not MPL on metrics datasets.
+Local analysis requires Python 3.10+, Bash, and `jq`.
+Run helpers from this skill’s directory and keep exports in a separate task directory.
 
-Find an audit dataset with `usageCalculated` events and ingestion/query-cost fields. `axiom-audit` is a candidate, not a guarantee. Probe a narrow recent interval before widening to the analysis window. An empty interval may mean delayed or missing usage data; it does not prove zero usage or the wrong dataset.
+## Which Phases to Run
 
-Query-history access (typically `axiom-history`) is required only for coverage analysis. Verify `kind`, `dataset`, and `query.apl` fields. If unavailable, report usage and continue supported phases without claiming unused data.
+| User request | Run these phases |
+|--------------|------------------|
+| "reduce costs" / "find waste" | 0 → 1 → 4 |
+| "set up cost control" | 0 → 1 → 2 → 3 |
+| "deploy dashboard" | 0 → 2 |
+| "create monitors" | 0 → 3 |
+| "check for drift" | 0 only |
 
-Reuse known inputs. Resolve only missing material choices: organization, ambiguous dataset, analysis interval, requested daily contract allowance, and alert destination. A contract is required for the total-ingest guard, not for read-only usage analysis.
+---
 
-## 2. Establish the baseline
+## Phase 0: Check Existing Setup
 
-Read [analysis workflow](reference/analysis-workflow.md) for query preparation, exact input formats, and local analysis commands.
+Inspect only resources relevant to the request.
+For dashboards, use MCP `listDashboards` in the selected organization.
 
-Use `queryDataset` with explicit `startTime`/`endTime` to collect daily usage statistics and per-dataset ingestion/query cost, normally over 30 days when available. Preserve the actual observation window and inspect completeness warnings.
+Use `checkMonitors` to find existing monitors.
+Read relevant definitions with `getMonitor`.
+Compare their organization, dataset, query, condition, and notification destinations.
+Reuse a suitable monitor when the request calls for changing it.
 
-Run `scripts/baseline-stats` on the exported results. It prioritizes datasets above 10 GB of ingest:
+If a dashboard is found, read it with MCP `getDashboard`.
+Compare its measurements with [Dashboard panels](reference/dashboard-panels.md) for the selected scope and period.
+Report missing measurements or changed calculations.
+For requested changes, follow the dashboard workflow in Phase 2.
 
-- **P0:** top three by ingestion or more than 10% of total ingestion.
-- **P1:** no observed query cost in the inspected interval.
-- **P2:** low query cost per ingested GB (Work/GB below 100).
-- **P3:** other top-ten ingest contributors.
+---
 
-Analyze all P0 and P1 candidates and the top five by ingestion for a full optimization request; report any blocked or unfinished candidates. Work/GB is an activity proxy, not a value judgment. A rounded zero does not establish no query activity.
+## Phase 1: Usage baseline
 
-## 3. Build or update the dashboard
+Follow [Usage](reference/usage.md) to measure ingest and query work,
+establish coverage, and build the dataset review queue.
+
+---
+
+## Phase 2: Dashboard
 
 Use [Axiom dashboards](../axiom-build-dashboard/SKILL.md) to build the cost dashboard
 from the measurements in [Dashboard panels](reference/dashboard-panels.md).
 Discover and test the queries, then create or edit the dashboard through MCP.
 Keep it in the same organization as the cost analysis.
-Preserve unrelated configuration and ownership.
 
-## 4. Create or tune cost monitors
+---
 
-Follow [axiom-alerting](../axiom-alerting/SKILL.md). Use `checkMonitors` and `getMonitor` to identify existing targets, and `listNotifiers` to resolve the requested destination. Reuse established routing; ask when the intended destination is unclear.
+## Phase 3: Monitors
 
-Read [monitor strategy](reference/monitor-strategy.md). The local builder preserves the three cost-detection formulas and prepares their MCP payloads:
+Select the requested conditions from [Cost monitors](reference/monitor-strategy.md).
+Use [Axiom alerting](../axiom-alerting/SKILL.md) to test queries,
+select notification destinations, apply changes, and inspect saved definitions.
 
+For contract comparisons, establish a positive amount, its unit, and its period.
+Resolve the notification destination from the request and existing configuration.
+Ask only when a missing choice blocks the requested setup.
+
+Create only missing monitors.
+For changes, start from the current monitor definition.
+A matching name prefix does not authorize deleting or replacing a monitor.
+
+---
+
+## Phase 4: Optimization
+
+### Get the Analysis Queue
+
+Use the review queue from [Usage](reference/usage.md).
+Complete its required dataset set before calling the assessment complete.
+Report omissions and coverage gaps.
+
+### Analyze datasets in order
+
+Work top-to-bottom. For each dataset, collect the required evidence through MCP.
+Follow [Analysis workflow](reference/analysis-workflow.md) for fixed windows, independent history totals, and complete samples.
+
+**Step 1: Column analysis**
 ```bash
-scripts/build-monitors -a <audit-dataset> -c 167TB -n <notifier-id> > monitors.json
+scripts/analyze-query-coverage --queries history.csv --counts history-count.csv --schema schema.csv
 ```
 
-Replace the example allowance with the user's **daily** allowance. Bare numbers are bytes; use explicit units such as `167TB`. Omit `-n` only when no destination is intended for new monitors.
+If no queries are observed, record the history period and coverage limits.
+Malformed queries or incomplete exports block the affected analysis; they do not establish unused data.
 
-The definitions are Total Ingest Guard, Per-Dataset Spike, and Query Cost Spike. Validate each APL query and its first aggregated measurement through `queryDataset` over the complete evaluation window before saving. Distinguish insufficient history from a healthy baseline. Check the current tool's schedule, grouping, and repeat-breach semantics.
+**Step 2: Field value analysis**
 
-- Create only missing, requested monitors with `createMonitor`.
-- For updates, start from the full `getMonitor` definition and merge only intended changes before `updateMonitor`. Preserve unrelated settings and notifier IDs; do not copy a builder's empty `notifierIds` over existing routing.
-- A shared name prefix is only a discovery hint. Resolve ambiguous matches; never delete/recreate every matching monitor.
-- After an ambiguous write failure, read current state before retrying to avoid duplicates.
+Pick a field from suggested list (usually `app`, `service`, or `kubernetes.labels.app`):
+```bash
+scripts/analyze-query-coverage --queries history.csv --counts history-count.csv --field <field> --sample-plan samples-plan.json --samples-dir <export-directory>
+```
 
-Read back each saved definition and report the MCP resource link. Saved configuration, observed monitor execution, and confirmed notification delivery are separate verification levels.
+Treat values without explicit literal targeting as review candidates.
+Other predicates, groupings, and unfiltered queries can still use those values.
 
-## 5. Analyze coverage and report opportunities
+**Step 3: Handle empty values**
 
-Use MCP to fetch deduplicated query history and its parsed APL, observed schema, and bounded samples for a chosen field. `scripts/analyze-query-coverage` reads those exports locally and retains the bundled APL AST parser. See [analysis workflow](reference/analysis-workflow.md) for sampling and completeness checks.
+If `(empty)` has >5% volume, you MUST drill down with alternative field (e.g., `kubernetes.namespace_name`).
 
-Start with column references, then inspect suggested fields such as `app`, `service`, or `kubernetes.labels.app`. For sampled empty field values above 5%, drill down using another meaningful dimension before recommending action.
+**Step 4: Record recommendation**
 
-Treat findings as **candidates for review**. Missing history, wildcard queries, broad predicates, joins, parser limits, and use outside the observed interval can hide genuine dependencies. No observed queries is not permission to drop a dataset. Sampling estimates event volume; byte or currency savings need additional evidence and the user's pricing terms.
+For each dataset, record the assessed periods, coverage limits, proposed action, supporting evidence, and estimated savings.
+Review known retention and operational requirements before recommending changes to collection.
 
-Use the [report template](reference/analysis-report-template.md). Include windows, coverage gaps, ranking, candidate actions, and evidence links returned by MCP. Do not change ingestion, delete fields, or remove datasets as part of an analysis request.
+### Done when
 
-## Requested cleanup
+Complete the minimum review set reported by the analysis queue before calling the assessment complete.
+Report unassessed datasets and coverage gaps.
+Compile findings using [Analysis report](reference/analysis-report-template.md).
 
-Resolve exact resource IDs with MCP. Use `deleteMonitor` or `deleteDashboard` only for the resources the user requested, and verify absence with `checkMonitors` or `listDashboards`. Do not delete shared notifiers as part of cost-control cleanup.
+---
+
+## Cleanup
+
+Use [Axiom alerting](../axiom-alerting/SKILL.md) for requested monitor cleanup.
+Use [Axiom dashboards](../axiom-build-dashboard/SKILL.md) for requested dashboard cleanup.
+Identify the exact resources, delete only those authorized, and verify absence.
+
+---
+
+## Reference
+
+### Audit Dataset Fields
+
+| Field | Description |
+|-------|-------------|
+| `action` | `usageCalculated` or `runAPLQueryCost` |
+| `properties.hourly_ingest_bytes` | Hourly ingest in bytes |
+| `properties.hourly_billable_query_gbms` | Hourly query cost |
+| `properties.dataset` | Dataset name |
+| `resource.id` | Resource ID. Interpret it with `resource.type` for the event. |
+| `actor.email` | User email |
+
+### Common Fields for Value Analysis
+
+| Dataset type | Primary field | Alternatives |
+|--------------|---------------|--------------|
+| Kubernetes logs | `kubernetes.labels.app` | `kubernetes.namespace_name`, `kubernetes.container_name` |
+| Application logs | `app` or `service` | `level`, `logger`, `component` |
+| Infrastructure | `host` | `region`, `instance` |
+| Traces | `service.name` | `span.kind`, `http.route` |
+
+### Units & Conversions
+
+Record the contract amount, unit, and period.
+Convert the contract and measured usage to matching units and periods.
+State the number of days used when converting between periods.
+For dashboards, match the contract unit and period to the projection in
+[Dashboard panels](reference/dashboard-panels.md).
+
+### Optimization Actions
+
+| Signal | Action |
+|--------|--------|
+| Work/GB = 0 | Inspect raw query work and history coverage using the panel guide |
+| High-volume values without observed query use | Review coverage and retention requirements before proposing collection changes |
+| Empty values from system namespaces | Identify the source and required data before proposing ingest filters |
+| WoW spike | Check recent deploys |
