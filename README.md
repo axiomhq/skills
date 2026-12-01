@@ -18,6 +18,7 @@ Agent skills for working with [Axiom](https://axiom.co). Skills are folders of i
 | [axiom-create-org](skills/axiom-create-org/) | Create a temporary Axiom organization through the CLI and hand off its claim link |
 | [otel-semantic-conventions](skills/otel-semantic-conventions/) | Select OpenTelemetry attributes and convention versions for Axiom |
 | [otel-instrumentation](skills/otel-instrumentation/) | Implement OpenTelemetry traces, metrics and logs for Axiom |
+| [instrumentation-score](skills/instrumentation-score/) | Assess instrumentation quality against spec rules using Axiom queries |
 
 ## Requirements
 
