@@ -57,15 +57,11 @@ Analyze all P0 and P1 candidates and the top five by ingestion for a full optimi
 
 ## 3. Build or update the dashboard
 
-Follow [axiom-build-dashboard](../axiom-build-dashboard/SKILL.md) for query validation, composition, writes, and verification. Use `listDashboards`/`getDashboard` to find an existing target before creating another.
-
-```bash
-scripts/build-dashboard -a <audit-dataset> > dashboard.json
-```
-
-This helper only prepares JSON. See [dashboard panels](reference/dashboard-panels.md) for the intended measurements. Validate the queries against the real audit schema, then save through `createDashboard` or update through the dashboard skill's MCP workflow. Preserve unrelated configuration and ownership; use the current version with `overwrite: false`. Read back and return the link supplied by MCP.
-
-The dashboard's contract input is GB/month; monitor input is a daily byte allowance. Resolve the user's actual billing period before converting between them. Do not present a rough 30-day conversion as their contract.
+Use [Axiom dashboards](../axiom-build-dashboard/SKILL.md) to build the cost dashboard
+from the measurements in [Dashboard panels](reference/dashboard-panels.md).
+Discover and test the queries, then create or edit the dashboard through MCP.
+Keep it in the same organization as the cost analysis.
+Preserve unrelated configuration and ownership.
 
 ## 4. Create or tune cost monitors
 

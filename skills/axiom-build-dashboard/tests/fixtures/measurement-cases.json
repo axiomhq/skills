@@ -1,0 +1,58 @@
+{
+  "calculations": [
+    {
+      "name": "complete ten-minute window",
+      "requests": 6,
+      "failures": 3,
+      "windowSeconds": 600,
+      "expected": { "requestsPerSecond": 0.01, "failureProportion": 0.5 }
+    },
+    {
+      "name": "same observations over twenty minutes",
+      "requests": 6,
+      "failures": 3,
+      "windowSeconds": 1200,
+      "expected": { "requestsPerSecond": 0.005, "failureProportion": 0.5 }
+    },
+    {
+      "name": "no requests in a complete window",
+      "requests": 0,
+      "failures": 0,
+      "windowSeconds": 600,
+      "expected": { "requestsPerSecond": 0, "failureProportion": null }
+    },
+    {
+      "name": "complete window with a ranked subset",
+      "requests": 100,
+      "failures": 10,
+      "windowSeconds": 100,
+      "displayedSubset": {
+        "requests": 20,
+        "failures": 5
+      },
+      "expected": {
+        "requestsPerSecond": 1,
+        "failureProportion": 0.1
+      }
+    }
+  ],
+  "display": [
+    { "name": "nanoseconds", "value": 1000000, "unit": "ns", "expectedMilliseconds": 1 },
+    { "name": "ratio formatter", "value": 0.023, "scale": "0–1", "expectedPercent": 2.3 },
+    { "name": "percentage formatter", "value": 2.3, "scale": "0–100", "expectedPercent": 2.3 }
+  ],
+  "sampling": [
+    {
+      "name": "checkout request sample",
+      "samplingPolicy": "preferential_error_retention",
+      "observed": {
+        "requests": 100,
+        "failures": 80
+      },
+      "expected": {
+        "observedFailureProportion": 0.8,
+        "serviceFailureProportion": null
+      }
+    }
+  ]
+}
