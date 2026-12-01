@@ -11,7 +11,7 @@ description: Translates Splunk SPL queries to Axiom APL. Provides command mappin
 
 ## Critical Differences
 
-1. **Time is explicit in APL:** SPL time pickers don't translate — add `where _time between (ago(1h) .. now())`
+1. Preserve the source time scope. Follow [Time handling](#time-handling) for query tests and saved dashboards.
 2. **Structure:** SPL `index=... | command` → APL `['dataset'] | operator`
 3. **Join is preview:** it supports only `inner`, `innerunique` and `leftouter`. Each side has a row limit that grows when you project fewer fields.
 4. **cidrmatch args reversed:** SPL `cidrmatch(cidr, ip)` → APL `ipv4_is_in_range(ip, cidr)`
@@ -160,15 +160,10 @@ Note: SPL's `1==1` catch-all becomes implicit default in APL.
 
 ## Time Handling
 
-SPL time pickers don't translate. Always add explicit time range:
-
-```
-# SPL (time picker: Last 24 hours)
-index=logs
-
-# APL
-['logs'] | where _time between (ago(24h) .. now())
-```
+Resolve the source time scope using [Splunk time modifiers](https://help.splunk.com/en/splunk-enterprise/search/search-manual/10.6/specify-time-ranges/specify-time-modifiers-in-your-search).
+Preserve search-specific bounds, including subsearch windows.
+For query tests, use explicit tool bounds that cover the required windows.
+For saved dashboard queries, follow [Axiom dashboards](../axiom-build-dashboard/SKILL.md).
 
 ### Timechart translation
 
@@ -203,9 +198,8 @@ index=logs
 index=logs [search index=errors | fields user_id | format]
 
 # APL
-let error_users = ['errors'] | where _time between (ago(1h) .. now()) | distinct user_id;
+let error_users = ['errors'] | distinct user_id;
 ['logs']
-| where _time between (ago(1h) .. now())
 | where user_id in (error_users)
 ```
 

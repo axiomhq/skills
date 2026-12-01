@@ -17,17 +17,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Test dashboards
-        run: |
-          for test in skills/axiom-build-dashboard/tests/*.sh; do
-            bash "$test"
-          done
       - name: Test cost analysis
         run: |
           bash skills/axiom-control-costs/scripts/test-ast-parser
           python3 skills/axiom-control-costs/scripts/test-analysis
           bash skills/axiom-control-costs/scripts/test-build-monitors
-          bash skills/axiom-control-costs/scripts/test-build-dashboard
       - name: Test SRE
         run: |
           for test in skills/axiom-sre/scripts/test-*; do

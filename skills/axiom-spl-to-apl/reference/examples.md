@@ -2,6 +2,8 @@
 
 Real-world query translations from common Splunk patterns to APL.
 
+Follow [Time handling](../SKILL.md#time-handling) when adapting example time windows or saving a query in a dashboard.
+
 ## Basic Searches
 
 ### Simple Field Search

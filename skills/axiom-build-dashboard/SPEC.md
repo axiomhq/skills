@@ -31,12 +31,11 @@ Out of scope: application instrumentation, organization provisioning, implementi
 | Resource | Responsibility |
 |---|---|
 | [SKILL.md](SKILL.md) | Runtime workflow, tool selection, and essential constraints |
-| `reference/` | Chart design, query patterns, migration guidance, and templates loaded when relevant |
-| `scripts/` | Optional local JSON composition, normalization, unit formatting, and structural validation; no Axiom network access |
+| `references/` | Design, composition, and migration guidance loaded when relevant |
 | [tests/manual-tests.md](tests/manual-tests.md) | Behavioral scenarios for connection handling, data validation, edits, and failures |
-| `tests/*.sh` | Offline checks of local helper behavior |
+| `tests/fixtures/` | Example inputs for the manual scenarios |
 
-Keep authentication and remote operations in MCP. Local helpers may encode useful document constraints, but must not become an alternate API client or a prerequisite for using MCP directly.
+Keep authentication and remote operations in MCP. Follow its current schemas for document constraints.
 
 ## Acceptance expectations
 
@@ -45,21 +44,21 @@ Use the detailed [behavioral scenarios](tests/manual-tests.md) to evaluate these
 - **Connection and scope:** missing MCP and failed authentication stop the workflow with actionable guidance; denied operations are identified accurately; read-only requests make no changes.
 - **Data correctness:** events use APL and metrics use MPL. Validate new or changed queries, including filter queries and every multi-query pipeline. Preserve intended units, filters, groupings, and time-picker behavior. A blocked measurement becomes an explanatory Note.
 - **Resource preservation:** chart-only edits use `updateDashboardChart`; structural changes use the complete current document with `replaceDashboard`. Preserve unrelated configuration and ownership.
-- **Concurrency and retries:** edits explicitly use `overwrite: false` and the latest version. Conflicts require rereading and reconciliation. Ambiguous write failures require checking current resources before retrying.
+- **Concurrency and retries:** read the saved dashboard immediately before editing and use the approved MCP defaults. Default writes do not check concurrent edits. Reconcile observed changes and read current state after an ambiguous failure before retrying.
 - **Visibility and target selection:** resolve the exact dashboard and organization. Do not broaden private visibility, edit integration/dynamic dashboards, or create unsolicited copies.
 - **Verification:** read back saved configuration or verify deletion. Return the link supplied by MCP. Report query execution, saved configuration, and observed rendering as distinct outcomes.
-- **Dependent workflows:** cost-dashboard preparation remains local; validation and saving follow this MCP workflow in the same organization as the cost analysis.
+- **Dependent workflows:** cost dashboards follow this MCP workflow in the same organization as the cost analysis.
 
 ## Known limitations and validation status
 
 Integration/dynamic dashboards are read-only. Private dashboards require user authentication; an organization API token cannot own one. Features unavailable through the connected tools require an explained manual handoff, not invented fields or a shell fallback.
 
-Local validation checks selected structural and chart constraints, not the complete server schema or query semantics. Passing helper tests does not establish that an agent follows the connection contract, that MCP accepts a saved document, or that its panels render correctly. Behavioral scenarios are documented; they have not been executed as part of this specification addition. Live saving and rendering remain unverified for this migration.
+MCP validates supported document structure. Query tests and saved readback do not establish visual rendering. Example fixtures and written scenarios are not evidence of executed behavioral tests. Behavioral scenarios are documented; they have not been executed as part of this specification addition. Live saving and rendering remain unverified for this migration.
 
 ## Maintenance and repository integration
 
-When MCP contracts change, review tool selection, query-language fields, update/version semantics, ownership, and supported settings. Update affected runtime instructions, references, and helper checks together. Record the source and limits of any new compatibility claim.
+When MCP contracts change, review tool selection, query-language fields, update/version semantics, ownership, and supported settings. Update affected runtime instructions, references, and tests together. Record the source and limits of any new compatibility claim.
 
-Keep the README and skill description consistent with the MCP requirement. Preserve the cost-control handoff through its local `build-dashboard` helper; broader cost-control and SRE migrations are separate work.
+Keep the README and skill description consistent with the MCP requirement. Preserve the cost-control handoff through the dashboard skill. SRE changes remain separate work.
 
 After documentation changes, validate skill structure and local links. After helper changes, run the affected offline tests. Use behavioral evaluation for workflow changes, recording what was actually exercised rather than treating written scenarios as passed tests.

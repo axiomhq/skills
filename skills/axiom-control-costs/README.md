@@ -26,7 +26,6 @@ Local helpers require Python 3.10+, Bash, and `jq`. They make no network calls a
 | `prepare-queries` | Prepare bounded APL query arguments for the agent to execute through MCP |
 | `baseline-stats` | Rank datasets from exported usage results |
 | `analyze-query-coverage` | Analyze exported parsed queries, schema, and sampled field values |
-| `build-dashboard` | Prepare dashboard JSON |
 | `build-monitors` | Prepare three monitor definitions, without creating resources |
 | `lib/ast-parser.jq` | Extract APL field references and query patterns |
 

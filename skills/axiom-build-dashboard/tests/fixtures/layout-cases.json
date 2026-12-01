@@ -1,0 +1,64 @@
+{
+  "examples": [
+    {
+      "name": "one layout that preserves reading order",
+      "columns": 12,
+      "charts": [
+        { "id": "traffic", "w": 8, "h": 4 },
+        { "id": "errors", "w": 4, "h": 3 },
+        { "id": "requests", "w": 12, "h": 5 }
+      ],
+      "exampleLayout": [
+        { "i": "traffic", "x": 0, "y": 0, "w": 8, "h": 4 },
+        { "i": "errors", "x": 8, "y": 0, "w": 4, "h": 3 },
+        { "i": "requests", "x": 0, "y": 4, "w": 12, "h": 5 }
+      ]
+    }
+  ],
+  "preservation": [
+    {
+      "name": "quoted title",
+      "value": "Checkout \"EU\" / API\nProduction",
+      "expected": "preserve the title through serialization and readback"
+    },
+    {
+      "name": "explicit layout values",
+      "layout": { "i": "traffic", "x": 0, "y": 0, "w": 8, "h": 4, "minW": 3, "minH": 3, "static": true },
+      "expected": "preserve valid layout values during unrelated edits"
+    },
+    {
+      "name": "section rename preserves identity and membership",
+      "before": {
+        "sections": [
+          {
+            "id": "11111111-2222-4333-8444-555555555555",
+            "title": "Requests",
+            "defaultCollapsed": true
+          }
+        ],
+        "charts": [
+          {
+            "id": "traffic",
+            "sectionId": "11111111-2222-4333-8444-555555555555"
+          }
+        ]
+      },
+      "newTitle": "Checkout",
+      "expected": {
+        "sections": [
+          {
+            "id": "11111111-2222-4333-8444-555555555555",
+            "title": "Checkout",
+            "defaultCollapsed": true
+          }
+        ],
+        "charts": [
+          {
+            "id": "traffic",
+            "sectionId": "11111111-2222-4333-8444-555555555555"
+          }
+        ]
+      }
+    }
+  ]
+}

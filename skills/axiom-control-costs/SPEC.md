@@ -17,7 +17,7 @@ Missing MCP or failed authentication asks the user to connect/sign in and stops.
 
 Do not require write access for analysis. Query history is needed only for coverage analysis. A contract allowance is needed for the total-ingest guard; missing history or allowance does not block unrelated supported phases.
 
-Use exact resource IDs. Reuse matching resources, preserve unrelated settings and routing, and inspect state before retrying ambiguous writes. No prefix-wide monitor deletion/recreation. Dashboard edits use current versions and `overwrite: false`.
+Use exact resource IDs. Reuse matching resources, preserve unrelated settings and routing, and inspect state before retrying ambiguous writes. No prefix-wide monitor deletion/recreation. Dashboard edits follow the dashboard skill’s current write workflow.
 
 Sources: [MCP setup](https://axiom.co/docs/console/intelligence/mcp-server) and [tool reference](https://axiom.co/docs/console/intelligence/mcp-server/tools). Connected tool schemas govern current arguments; recheck payload and result handling when those schemas change.
 

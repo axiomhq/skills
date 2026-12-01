@@ -10,9 +10,9 @@ Agent skills for working with [Axiom](https://axiom.co). Skills are folders of i
 | ---------------------------------------------- | ---------------------------------------------- |
 | [axiom-sre](skills/axiom-sre/)                       | Hypothesis-driven SRE investigation with Axiom |
 | [axiom-spl-to-apl](skills/axiom-spl-to-apl/)               | Translate Splunk SPL queries to Axiom APL      |
-| [axiom-build-dashboard](skills/axiom-build-dashboard/) | Design, create, and edit dashboards through Axiom MCP, including APL/MPL charts and migrations |
+| [axiom-build-dashboard](skills/axiom-build-dashboard/) | Design, create, edit, and migrate Axiom dashboards with connected MCP tools |
 | [axiom-alerting](skills/axiom-alerting/) | Manage Axiom monitors and notifiers with the Axiom MCP server |
-| [axiom-control-costs](skills/axiom-control-costs/) | Analyze usage and potential waste, and manage cost controls through Axiom MCP |
+| [axiom-control-costs](skills/axiom-control-costs/) | Analyze ingest and query usage to identify candidates for cost reduction |
 | [axiom-metrics-chart](skills/axiom-metrics-chart/) | Render saved metrics v2/v3 JSON as line charts; zero-dependency ASCII by default, optional gnuplot PNG/SVG/sixel |
 | [axiom-ingest](skills/axiom-ingest/) | Send non-OpenTelemetry logs and events to Axiom |
 | [axiom-create-org](skills/axiom-create-org/) | Create a temporary Axiom organization through the CLI and hand off its claim link |
@@ -20,13 +20,13 @@ Agent skills for working with [Axiom](https://axiom.co). Skills are folders of i
 | [otel-instrumentation](skills/otel-instrumentation/) | Implement OpenTelemetry traces, metrics and logs for Axiom |
 | [instrumentation-score](skills/instrumentation-score/) | Assess instrumentation quality against spec rules using Axiom queries |
 
-## Requirements
+## Script requirements
 
-Alerting, dashboards, and cost control require a connected, authenticated [Axiom MCP Server](https://axiom.co/docs/console/intelligence/mcp-server). The dependencies below apply to skills that use local scripts.
+Install only the tools needed by the selected phase.
+Follow each skill's README for its prerequisites.
 
 - **jq** - JSON processor (`brew install jq` or `apt install jq`)
 - **curl** - HTTP client (usually pre-installed)
-- **Python 3.10+** - Local cost-analysis helpers
 - **timeout** or **gtimeout** - Required by SRE scripts (`brew install coreutils` on macOS)
 
 ## MCP Server
@@ -126,29 +126,13 @@ This initializes SRE configuration and memory under `~/.config/axiom-sre/`. Edit
 
 Skills use your configured credentials to query Axiom and optional Grafana, Pyroscope, Sentry, Slack, and Kubernetes connections. They can update dashboards and alerts. SRE stores investigation memory locally and can sync it to a Git repository you configure.
 
-Alerting, dashboard, and cost-control workflows use the connected Axiom MCP and ask you to connect or sign in if it is unavailable. They do not use a separate script credential file. Cost-analysis helpers process exported results locally.
+Dashboard and alerting workflows use the connected Axiom MCP server.
 
-SRE uses `~/.config/axiom-sre/config.toml` with `[axiom.deployments.<name>]` sections. MCP OAuth does not configure credentials for other skills that still use scripts.
+SRE uses `~/.config/axiom-sre/config.toml` with `[axiom.deployments.<name>]` sections. See [SRE setup](skills/axiom-sre/README.md#setup) for configuration.
 
-For scripts that use `~/.axiom.toml`, add your deployment(s):
-
-```toml
-[deployments.prod]
-url = "https://api.axiom.co"
-token = "xaat-your-api-token"
-org_id = "your-org-id"
-
-[deployments.staging]
-url = "https://api.axiom.co"
-token = "xaat-your-staging-token"
-org_id = "your-staging-org-id"
-```
-
-**To get these values:**
-- **`org_id`** - The organization ID. Get it from Settings → Organization.
-- **`token`** - Use an advanced API token with minimal privileges.
-
-The deployment name (e.g., `prod`, `staging`) is passed to scripts: `scripts/axiom-query prod "..."`
+Cost-control uses MCP for Axiom operations. Local helpers analyze exported results.
+Follow [Cost-control prerequisites](skills/axiom-control-costs/README.md#prerequisites)
+for the selected phases.
 
 ## Releases
 
