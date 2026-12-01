@@ -12,7 +12,7 @@ Agent skills for working with [Axiom](https://axiom.co). Skills are folders of i
 | [axiom-alerting](skills/axiom-alerting/) | Design, manage, and troubleshoot monitors and notification routing through Axiom MCP |
 | [axiom-control-costs](skills/axiom-control-costs/) | Analyze usage and potential waste, and manage cost controls through Axiom MCP |
 | [axiom-metrics-chart](skills/axiom-metrics-chart/) | Render saved metrics v2/v3 JSON as line charts; zero-dependency ASCII by default, optional gnuplot PNG/SVG/sixel |
-| [axiom-ingest](skills/axiom-ingest/) | Send data to a new or existing dataset, provisioning a temporary org when none is configured |
+| [axiom-ingest](skills/axiom-ingest/) | Send non-OpenTelemetry logs and events to Axiom |
 | [axiom-create-org](skills/axiom-create-org/) | Create a temporary Axiom organization through the CLI and hand off its claim link |
 | [otel-semantic-conventions](skills/otel-semantic-conventions/) | Select OpenTelemetry attributes and convention versions for Axiom |
 | [otel-instrumentation](skills/otel-instrumentation/) | Implement OpenTelemetry traces, metrics and logs for Axiom |
