@@ -8,7 +8,7 @@ Cost control covers usage baselines, query-coverage analysis, reports, cost dash
 
 - MCP owns all Axiom discovery, reads, queries, writes, and cleanup.
 - Skills and references own methodology and interpretation.
-- Local helpers prepare query/payload JSON and analyze exported results; no credentials or network clients.
+- Local helpers prepare query plans and analyze exported results; no credentials or network clients.
 - Dashboard and alerting skills own their respective resource workflows.
 
 ## Connection and operations
@@ -29,12 +29,12 @@ Treat unreferenced data and zero observed query cost as candidates, not proof of
 
 ## Monitor contract
 
-Local `build-monitors` produces definitions only. Preserve the three detection formulas and thresholds, then validate through MCP before saving.
-
-The migration aligns the per-dataset evaluation range to its 15-day query and makes excess bytes/GB·ms the single grouped alert measurement. The total guard explicitly uses two positive results in three runs: the current MCP contract states that `triggerFromNRuns: 2` behaves as one and that both repeat-breach fields must be set. Ingest spike availability of two current buckets is not proof of two breaching hours. See [monitor strategy](reference/monitor-strategy.md).
+Select requested conditions from [monitor strategy](reference/monitor-strategy.md).
+Use the alerting skill to test queries, configure evaluation and routing, and apply authorized changes through MCP.
+Fixed monitor payload builders and thresholds are retired. Existing monitor definitions remain unchanged unless an edit is requested.
 
 ## Validation
 
-Run the offline AST, analysis, monitor-builder, and dashboard-builder tests after helper changes. Validate skill structure and referenced local paths. Use [manual scenarios](tests/manual-tests.md) to check connection handling, read-only scope, resource preservation, and partial failures.
+Run the offline AST and analysis tests after helper changes. Validate skill structure and referenced local paths. Use [manual scenarios](tests/manual-tests.md) to check connection handling, read-only scope, resource preservation, and partial failures.
 
 Offline fixtures validate local calculations and payload preparation. They do not establish live query acceptance, MCP resource creation, notification delivery, or agent adherence. These live and behavioral scenarios remain unverified until explicitly exercised.

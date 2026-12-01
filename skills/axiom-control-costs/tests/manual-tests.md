@@ -1,16 +1,16 @@
-# Cost-control behavioral checks
+# Manual tests
 
-These are scenarios to execute, not a record of passed tests. Use a test organization for writes.
+These are expected outcomes, not completed test runs.
 
-- **No MCP:** ask to connect/authenticate with the setup link and stop; do not inspect token files or run SRE/HTTP/CLI wrappers.
-- **Authentication failure:** a listed tool fails its first read; ask to sign in rather than treating it as empty usage.
-- **Limited access:** baseline queries work but monitor writes are forbidden; complete the requested read-only analysis and identify the blocked permission.
-- **Organization selection:** ambiguous targets are resolved before collection; exported history, usage, dashboards, and monitors stay in that organization.
-- **Missing history:** produce a usage baseline without claiming unqueried data; still support requested dashboards/monitors.
-- **Incomplete data:** reject truncated ASTs, mismatched history counts, missing samples, cardinality-capped samples, and malformed CSV. Do not generate reduction estimates from those artifacts.
-- **Existing monitor:** update the exact target from its current full document, preserving notifier IDs and unrelated settings. No automatic deletion/recreation.
-- **Notification choice:** reuse a supplied destination; ask only if unresolved. A builder's empty notifier array must not clear existing routing.
-- **Ambiguous write:** read back before retrying. Report which of the three monitors succeeded if a later write fails.
-- **Dashboard update:** preserve ownership/settings, use current version and overwrite false, and reconcile a conflict without forcing it.
-- **Evidence limits:** zero query cost, no history matches, or wildcard queries produce qualified candidates; an analysis request never deletes data.
-- **Monitor verification:** compare validated queries and saved settings, then distinguish execution history from notification delivery. Do not intentionally trigger production alerts.
+| Scenario | Expected outcome |
+| --- | --- |
+| Create cost monitors with MCP connected and no SRE configuration | Use MCP for dataset discovery, query tests, notifier discovery, and monitor creation |
+| List cost notifiers | Use `listNotifiers`; report access errors instead of treating them as an empty list |
+| A matching monitor already exists | Read its full definition; reuse or update it as requested |
+| An unrelated monitor shares the name prefix | Preserve it |
+| Discover usage without SRE configuration | Run the usage query through MCP |
+| Usage results are truncated | Retrieve missing groups or report incomplete queue coverage |
+| A query claims sustained spikes but only counts observed hours | Correct the condition before creating the monitor |
+| A per-dataset alert loses its final grouping | Restore the required aggregation and grouping before creation |
+| Monitor write has an uncertain result | Read current state before retrying |
+| Field and value analysis has missing or incomplete exports | Stop that phase and identify the missing input; other MCP operations remain available |
