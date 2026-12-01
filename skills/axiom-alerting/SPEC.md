@@ -47,6 +47,6 @@ Validate skill structure and local links after edits. Use these scenarios for be
 
 ## Repository integration
 
-The alerting skill has no bundled API scripts. The generic API helper previously referenced by `axiom-create-org` lives with that skill, which handles organizations that may not yet be accessible through an MCP connection. It is not an alerting fallback.
+The alerting skill has no bundled API scripts. Temporary organization provisioning belongs to `axiom-create-org` and uses the Axiom CLI. Creating an organization does not configure its MCP connection.
 
 Keep the skill description, README, and root catalog consistent with the MCP requirement. Other skills' script migrations are separate changes.

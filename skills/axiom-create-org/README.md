@@ -1,16 +1,7 @@
 # axiom-create-org
 
-Lets an agent provision a temporary Axiom organization with `POST https://api.axiom.co/v2/orgs/provision`, no account or token needed.
+Create a temporary Axiom organization through the CLI, then hand its claim link to the user.
 
-## What This Skill Covers
+Requires an Axiom CLI version with `axiom org create --temporary`. The CLI stores credentials in its configuration file without printing the API token.
 
-- Provisioning an org and storing its one-time token in `~/.axiom.toml` without printing it
-- Using the org through API-based workflows (the org id is the deployment name), or through MCP once the connection can access it
-- Handing the claim URL to the user, with the 24-hour expiry and unclaimed-org limits
-
-## Requirements
-
-- `curl`
-- `jq`
-
-See [agent-created organizations](https://axiom.co/docs/console/intelligence/agent-created-orgs).
+Follow [SKILL.md](SKILL.md) for the workflow, references and an example.
