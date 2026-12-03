@@ -4,29 +4,38 @@ Use this template when presenting findings from the axiom-control-costs workflow
 
 ---
 
-## Cost Analysis Report: [Organization]
+## Cost Analysis Report: [Deployment Name]
 
 **Date:** [YYYY-MM-DD]  
 **Analyst:** [Name]  
-**Audit Dataset:** [dataset name]  
-**Analysis Period:** [e.g., Last 30 days]
 
-**Evidence coverage:** [Audit/history availability, effective windows, partial days, parser limits, and sampling gaps]
-
-Fill monetary estimates only when pricing and billable-volume evidence are available; otherwise mark them unavailable. Event-count shares do not establish byte savings. Findings are review candidates, not authorization to delete or stop ingesting data.
+| Scope | Assessed coverage |
+| --- | --- |
+| Organization and deployment | [Selected scope] |
+| Usage data | [Dataset, period, and gaps] |
+| Query history | [Dataset, period, query types, and gaps] |
+| Query parsing | [Parsed and unparsed query counts] |
+| Dataset review | [Assessed/required queue counts, omissions, and reasons] |
 
 ---
 
 ### Executive Summary
 
+Use [Dashboard panels](dashboard-panels.md) for measurement definitions.
+State any requested measurements that remain unavailable.
+
+Include monetary rows only when verified pricing and billing assumptions are available.
+State the pricing basis and period for each monetary estimate.
+
 | Metric | Value |
 |--------|-------|
 | Daily Ingest (avg) | X TB/day |
 | Daily Ingest (p95) | X TB/day |
-| Contract Limit | X TB/day |
+| Contract Limit | [Amount, unit, and period, if supplied] |
 | Over/Under Contract | +X% / -X% |
-| Estimated Monthly Cost | $X |
-| Potential Savings | $X (X%) |
+| Estimated Cost for [Billing Period] | $X |
+| Potential Ingest Reduction | X TB/day (X%) |
+| Potential Monetary Savings for [Billing Period] | $X |
 
 **Key Finding:** [One sentence summary of the biggest opportunity]
 
@@ -34,28 +43,25 @@ Fill monetary estimates only when pricing and billable-volume evidence are avail
 
 ### Top Datasets by Ingest
 
-| Rank | Dataset | 30d Ingest (TB) | % of Total | Work/GB | Action |
+| Rank | Dataset | Ingest (TB) | % of Total | Work/GB | Recommendation |
 |------|---------|-----------------|------------|---------|--------|
 | 1 | dataset-a | X | X% | X | [Recommendation] |
 | 2 | dataset-b | X | X% | X | [Recommendation] |
 | 3 | dataset-c | X | X% | X | [Recommendation] |
 
-**Work/GB Key:**
-- Raw query cost = 0: no query cost observed in this interval; inspect history and dependencies.
-- Work/GB <100: low query cost relative to ingest; review candidate, not proof of low value.
-- High Work/GB: more query work relative to ingest, not a guarantee that all data is needed.
+Interpret Work/GB using the [panel guide](dashboard-panels.md#workgb-metric).
 
 ---
 
-### Waste Candidates
+### Candidates for Review
 
-Datasets with high ingest but low query activity:
+Datasets with high ingest and low recorded query work in the assessed period:
 
 | Dataset | Ingest (GB) | Query Cost (GB·ms) | Work/GB | Recommendation |
 |---------|-------------|-------------------|---------|----------------|
 | dataset-x | X | X | X | [Action] |
 
-**Estimated Savings:** X TB/day (X% reduction)
+Estimated ingest reduction: X TB/day (X%), based on [method and assumptions].
 
 ---
 
@@ -63,26 +69,30 @@ Datasets with high ingest but low query activity:
 
 #### Columns Without Observed References
 
-Found **X unreferenced columns** out of Y observed schema columns. This is a reference-count share, not a waste or byte-saving estimate. State whether wildcard or broad queries prevent exclusion claims.
+Found X columns without references in the assessed history, out of Y inspected columns.
 
-Columns to review (rank by measured size only if available):
-1. `field.name.a` - never referenced
-2. `field.name.b` - never referenced
-3. `field.name.c` - never referenced
+State how the schema was inspected, including sampling or discovery limits.
 
-**Recommendation:** Review dependencies and required retention before considering ingest filtering or schema changes.
+Columns without observed references:
+1. `field.name.a`
+2. `field.name.b`
+3. `field.name.c`
+
+Recommendation: [Proposed change supported by coverage and retention requirements.]
 
 #### High-Volume Values Without Explicit Literal Targeting
 
 For field `[field_name]`:
 
-| Value | Est. Events/Day | Explicitly targeted? | Recommendation |
+| Value | Est. Events/Day | Explicitly Targeted? | Recommendation |
 |-------|-----------------|----------|----------------|
-| value-a | X M | ❌ No | Review as sampling candidate |
-| value-b | X M | ❌ No | Reduce log level |
-| value-c | X M | ✅ Yes | Keep |
+| value-a | X M | No | [Recommendation] |
+| value-b | X M | No | [Recommendation] |
+| value-c | X M | Yes | [Recommendation] |
 
-**Potential reduction:** X% of sampled events are candidates for review. Report GB/day only with supporting byte measurements; other query predicates may still access these values.
+Other predicates, groupings, and unfiltered queries can still use these values.
+
+Estimated ingest reduction: X GB/day, based on [sample period, method, and assumptions].
 
 ---
 
@@ -96,27 +106,22 @@ For field `[field_name]`:
 
 ### Recommendations Summary
 
-#### Immediate Actions (This Week)
-1. **[Action 1]** - [Dataset] - Est. savings: X TB/day
-2. **[Action 2]** - [Dataset] - Est. savings: X TB/day
-
-#### Short-Term (2-4 Weeks)
-1. **[Action]** - [Details]
-
-#### Long-Term (1-3 Months)
-1. **[Action]** - [Details]
+| Dataset or field | Proposed change | Evidence | Estimated reduction and basis |
+| --- | --- | --- | --- |
+| [Scope] | [Proposal] | [Supporting findings] | [Value, unit, period, and assumptions] |
 
 ---
 
 ### Glidepath to Contract
 
-| Week | Target (TB/day) | Status |
-|------|-----------------|--------|
-| Current | X | 🔴 Over |
-| Week 1 | X | |
-| Week 2 | X | |
-| Week 3 | X | |
-| Week 4 (Contract) | X | |
+Include this section when a contract reduction plan is requested.
+If projected usage meets the matching contract limit, state that no contract-driven reduction is needed.
+Use agreed dates and targets. Label proposed dates and targets as proposals.
+
+| Date or period | Usage target | Basis |
+| --- | --- | --- |
+| Current | [Measured value and unit/period] | [Covered usage period] |
+| [Agreed or proposed date] | [Target and unit/period] | [Target basis] |
 
 ---
 
@@ -129,12 +134,12 @@ For field `[field_name]`:
 ```apl
 ['audit-dataset'] | where action == 'usageCalculated' ...
 ```
-Evidence: <MCP-returned query link>
+[View in Axiom](link)
 
-**Waste candidates:**
+**Review candidates:**
 ```apl
 ...
 ```
-Evidence: <MCP-returned query link>
+[View in Axiom](link)
 
 </details>
