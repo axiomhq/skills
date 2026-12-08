@@ -27,7 +27,5 @@ jobs:
             bash "$test"
           done
           python3 skills/axiom-sre/scripts/memory-test
-      - name: Test metrics charts
-        run: python3 skills/axiom-metrics-chart/scripts/test_metrics_chart.py
       - name: Package plugin
         run: bash scripts/package-openai-plugin "$RUNNER_TEMP/axiom-openai-plugin.zip"
