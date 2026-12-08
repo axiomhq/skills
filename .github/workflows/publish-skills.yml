@@ -13,7 +13,11 @@ concurrency:
 
 jobs:
   publish:
-    if: github.repository == 'axiomhq/skills' && github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'axiomhq/skills' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'flbn' &&
+      github.triggering_actor == 'flbn'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
