@@ -1,0 +1,20 @@
+{
+  "name": "@axiomhq/skills",
+  "version": "1.4.0",
+  "description": "Agent skills for working with Axiom",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/axiomhq/skills.git"
+  },
+  "files": [
+    "skills/"
+  ],
+  "exports": {
+    "./skills/*": "./skills/*"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  }
+}
