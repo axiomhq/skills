@@ -102,22 +102,6 @@ Restart Gemini CLI, then use `/mcp auth axiom` to authorize Axiom.
 
 To update, run `gemini extensions update axiom`, then restart Gemini CLI. See the [Gemini extension reference](https://geminicli.com/docs/extensions/reference/).
 
-### Private package
-
-Axiom applications can install `@axiomhq/skills` from GitHub Packages.
-The package contains the existing skill directories and their resources. It adds no runtime dependencies or installation scripts.
-
-Use a token with package read access. GitHub Actions consumers also need access to this package from their repository.
-Keep credentials in the local environment or CI secrets.
-
-Flue imports a skill and bundles its supporting files:
-
-```ts
-import instrumentation from '@axiomhq/skills/skills/otel-instrumentation/SKILL.md';
-```
-
-The package version follows the plugin releases. Existing plugin installations remain available from the public repository.
-
 ### Skills installer
 
 ```bash
@@ -165,12 +149,3 @@ Merging the release PR automatically creates a GitHub release and attaches `axio
 ## License
 
 MIT License - see [LICENSE](LICENSE)
-
-## Private package publishing
-
-Run the `Publish skills package` workflow on `main` to publish `@axiomhq/skills` to GitHub Packages.
-The workflow uses `GITHUB_TOKEN` with package write permission and publishes with restricted access, like ctrl's UI and query-results packages.
-Release Please keeps `package.json` aligned with `version.txt`.
-
-After the first publication, grant consuming repositories package read access in GitHub Packages.
-Inspect the package with `npm pack --dry-run` before publishing. Each version can be published once.
