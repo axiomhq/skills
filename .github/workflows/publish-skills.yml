@@ -31,6 +31,9 @@ jobs:
       - name: Publish private skills package
         run: |
           node -e 'if (require("./package.json").version !== require("node:fs").readFileSync("version.txt", "utf8").trim()) process.exit(1)'
-          npm publish
+          test "$(gh api orgs/axiomhq/packages/npm/agent-skills --jq .visibility)" = private
+          npm publish --access restricted
+          test "$(gh api orgs/axiomhq/packages/npm/agent-skills --jq .visibility)" = private
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
