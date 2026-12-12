@@ -1,5 +1,26 @@
 # Changelog
 
+## [1.5.0](https://github.com/axiomhq/skills/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+
+### Features
+
+* publish skills to github packages ([922839b](https://github.com/axiomhq/skills/commit/922839bc60bc41721faabecc2643ac51899cf1ce))
+* publish skills to github packages ([7344d83](https://github.com/axiomhq/skills/commit/7344d83357ea83273fdece01b1684677a1193edd))
+
+
+### Fixes
+
+* publish through repository permissions ([bb01aad](https://github.com/axiomhq/skills/commit/bb01aadc2e94847a062255713f44927279bc3bbd))
+* require private skill releases ([f938ce7](https://github.com/axiomhq/skills/commit/f938ce72a33d08832c8ff41804b2f56a3ecf8ae1))
+* require private skill releases ([28b5156](https://github.com/axiomhq/skills/commit/28b515638d8a21baaf3e26eb1030b81ec26fa650))
+* restrict package publishing to flbn ([7135e10](https://github.com/axiomhq/skills/commit/7135e1065fe7328793b5e80f7c747d033cea75ae))
+
+
+### Documentation
+
+* remove internal package notes ([cc85a12](https://github.com/axiomhq/skills/commit/cc85a12e4d3ddf12b8836be563501f79c92e05a7))
+
 ## [1.4.0](https://github.com/axiomhq/skills/compare/v1.3.0...v1.4.0) (2026-12-07)
 
 
