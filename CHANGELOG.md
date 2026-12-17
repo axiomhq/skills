@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.1](https://github.com/axiomhq/skills/compare/v1.5.0...v1.5.1) (2026-12-17)
+
+
+### Documentation
+
+* improve alerting guidance ([49b38e1](https://github.com/axiomhq/skills/commit/49b38e10039b882ec9e8a8e0b5c4edf947980fdc))
+* improve alerting guidance ([37500cc](https://github.com/axiomhq/skills/commit/37500cc7d2f3d40495d763e5a03ff447d9d2b50b))
+* link to alert mechanics and trim guidance ([8d1b744](https://github.com/axiomhq/skills/commit/8d1b7444c31fe91855a821af665e305d9d256665))
+* spell out monitor checks ([bcb6e2e](https://github.com/axiomhq/skills/commit/bcb6e2e41dbb9b8c91a8cbb819fbee818e26f59c))
+
 ## [1.5.0](https://github.com/axiomhq/skills/compare/v1.4.0...v1.5.0) (2026-12-17)
 
 
