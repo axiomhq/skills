@@ -11,7 +11,11 @@ Use the connected Axiom MCP tools for all Axiom access. If they are unavailable,
 
 2. Read the relevant guides below with `readAxiomDoc`. Use `searchAxiomDocs` for guidance the table does not cover. Follow the connected tools' descriptions and input schemas for supported operations and request fields.
 
-3. For query or evaluation changes, inspect the dataset's fields or metrics and test the query over an explicit time window with `queryDataset` or `queryMetrics`. If the required data is missing, report the gap.
+3. Before saving a monitor:
+
+   - Run the query against recent data. Verify that the fields exist where the query expects them.
+   - Choose thresholds from historical data. Check whether they would have triggered on normal days.
+   - Write a custom alert message in plain English. Include what happened, the observed value, what's normal, and when it alerts. Write a separate message for recovery.
 
 4. Apply the requested change through MCP. Build monitor updates from the current definition and reuse a suitable notifier. To reroute one monitor, attach a different notifier. Before changing or deleting a shared notifier, inspect its attached monitors and confirm the intended scope. For channels that require Console setup, follow the link or page from the notifier tool. The user enters credentials and saves there. Wait for that confirmation, then use `listNotifiers` to find the saved notifier before attaching it.
 
