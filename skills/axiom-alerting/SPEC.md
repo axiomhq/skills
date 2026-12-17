@@ -35,6 +35,9 @@ Keep payload schemas and authentication implementation in MCP. Add skill content
 | User requests a notifier edit or a monitor pause/resume | Apply and verify that change without creating a monitor or redesigning its query. |
 | User requests an alert in a different organization | Resolve the requested organization and consistently use its ID; do not write to the session default by accident. |
 | Create an error-rate alert with an existing notifier | Discover the data, validate the denominator and units, reuse routing, check for duplicates, create through MCP, and read back. |
+| A proposed query returns zero because a field is nested | Check the field path against recent events, correct the query, and rerun it before saving. |
+| A proposed threshold would fire during normal peak traffic | Compare equivalent windows across representative history and check the revised rule against known incidents when available. |
+| Create a threshold alert with resolution notifications | Give the observed value, units, usual range, and trigger window in plain language. Use distinct wording for recovery. |
 | Edit a threshold on an existing monitor | Fetch the full definition, preserve unrelated fields and routing, and send a complete updated configuration. |
 | A quiet service has occasional isolated failures | Explain low-volume behavior and choose or clarify a suitable guard/window without inventing a universal threshold. |
 | A notifier channel needs manual setup | Explain the handoff, wait for completion, and verify the saved notifier before using its ID. |
